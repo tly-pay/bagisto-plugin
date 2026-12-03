@@ -1,0 +1,64 @@
+{
+  "name": "tly-pay/bagisto",
+  "description": "Non-custodial crypto payments for Bagisto 2.4 and 2.5: USDT, USDC, BTC, ETH and more, paid straight to your own wallet",
+  "type": "library",
+  "keywords": [
+    "bagisto",
+    "laravel",
+    "payment",
+    "payment-gateway",
+    "crypto",
+    "cryptocurrency",
+    "usdt",
+    "stablecoin",
+    "bitcoin",
+    "tly-pay"
+  ],
+  "homepage": "https://tlypay.com/integrations/bagisto/",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "TLY Pay",
+      "email": "connect@tlypay.com",
+      "homepage": "https://tlypay.com"
+    }
+  ],
+  "support": {
+    "email": "connect@tlypay.com",
+    "source": "https://github.com/tly-pay/bagisto-plugin",
+    "issues": "https://github.com/tly-pay/bagisto-plugin/issues"
+  },
+  "require": {
+    "php": ">=8.3 <8.6"
+  },
+  "autoload": {
+    "psr-4": {
+      "TlyPay\\Bagisto\\": "src/"
+    }
+  },
+  "config": {
+    "sort-packages": true
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "TlyPay\\Bagisto\\Laravel\\TlyPayServiceProvider"
+      ]
+    },
+    "release_version": "1.0.1"
+  },
+  "scripts": {
+    "test": [
+      "@php tests/run.php",
+      "@php tests/curl-bound.php",
+      "@php tests/connection.php",
+      "@php tests/checkout-sync.php",
+      "@php tests/admin-views.php",
+      "@php tests/appearance.php",
+      "@php tests/package.php",
+      "node tests/checkout-widget.mjs",
+      "node tests/admin-appearance.mjs"
+    ],
+    "package:check": "bash tools/package.sh --check"
+  }
+}

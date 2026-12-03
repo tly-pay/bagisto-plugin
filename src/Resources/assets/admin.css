@@ -1,0 +1,298 @@
+/* TLY Pay admin: onboarding banner, header, Orders and Settings tabs with the checkout appearance panel. Bagisto supplies buttons and badges. */
+.tlypay-bg { max-width: 1100px; color: #1f2937; }
+.dark .tlypay-bg { color: #f3f4f6; }
+
+.tlypay-bg-banner,
+.tlypay-bg-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    padding: 20px 24px;
+    border: 1px solid #dbe4ff;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f5f8ff 0%, #fff 60%);
+}
+.tlypay-bg-banner { margin-bottom: 16px; justify-content: flex-start; }
+.dark .tlypay-bg-banner,
+.dark .tlypay-bg-hero { border-color: #1f2937; background: #111827; }
+
+.tlypay-bg-brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.tlypay-bg-mark {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08), 0 0 0 1px rgba(89, 137, 254, 0.18);
+}
+.tlypay-bg-mark img { width: 48px; height: auto; }
+.tlypay-bg-title { margin: 0 0 4px; font-size: 20px; line-height: 1.3; font-weight: 700; }
+.tlypay-bg-subtitle,
+.tlypay-bg-muted { margin: 0; color: #6b7280; }
+.tlypay-bg-banner__actions,
+.tlypay-bg-hero__status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.tlypay-bg-banner__actions { margin-top: 12px; }
+
+.tlypay-bg-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    background: #f3f4f6;
+    color: #374151;
+}
+.tlypay-bg-pill__dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.tlypay-bg-pill--ok { background: #dcfce7; color: #166534; }
+.tlypay-bg-pill--pending { background: #fef3c7; color: #92400e; }
+.tlypay-bg-pill--warn { background: #fee2e2; color: #991b1b; }
+
+.tlypay-bg-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0; }
+.tlypay-bg-tabs { display: flex; gap: 4px; border-bottom: 1px solid #e5e7eb; }
+.tlypay-bg-tabs a { padding: 8px 14px; border-bottom: 2px solid transparent; color: #4b5563; font-weight: 600; }
+.tlypay-bg-tabs a[aria-current="page"] { border-bottom-color: #5989fe; color: #1d4ed8; }
+.tlypay-bg-channel { display: flex; align-items: center; gap: 8px; }
+.tlypay-bg-channel select { padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; }
+
+.tlypay-bg-notice { margin: 12px 0; padding: 12px 16px; border-radius: 8px; border: 1px solid #bfdbfe; background: #eff6ff; }
+.tlypay-bg-notice--success { border-color: #bbf7d0; background: #f0fdf4; }
+.tlypay-bg-notice--error { border-color: #fecaca; background: #fef2f2; }
+.tlypay-bg-notice--warning { border-color: #fde68a; background: #fffbeb; }
+.tlypay-bg-notice[hidden] { display: none; }
+
+.tlypay-bg-panels { display: grid; gap: 16px; }
+.tlypay-bg-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.tlypay-bg-detail__wide { grid-column: 1 / -1; }
+.tlypay-bg-panel { padding: 20px 24px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; }
+.dark .tlypay-bg-panel { border-color: #1f2937; background: #111827; }
+.tlypay-bg-empty { padding: 40px 24px; text-align: center; }
+.tlypay-bg-empty .tlypay-bg-panel__title { margin-bottom: 4px; }
+.tlypay-bg-empty p { max-width: 520px; margin: 0 auto; color: #6b7280; }
+/* Advanced panel: collapsed site switch and disconnect. */
+.tlypay-bg-panel.tlypay-bg-advanced { padding: 0; }
+.tlypay-bg-advanced > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; cursor: pointer; list-style: none; }
+.tlypay-bg-advanced > summary::-webkit-details-marker, .tlypay-bg-advanced > summary::marker { display: none; content: ""; }
+.tlypay-bg-advanced > summary .tlypay-bg-panel__title { margin: 0; }
+.tlypay-bg-advanced__chevron { flex: 0 0 auto; width: 8px; height: 8px; border-right: 2px solid #6b7280; border-bottom: 2px solid #6b7280; transform: translateY(-2px) rotate(45deg); }
+.tlypay-bg-advanced[open] > summary { padding-bottom: 8px; }
+.tlypay-bg-advanced[open] .tlypay-bg-advanced__chevron { transform: translateY(2px) rotate(225deg); }
+.tlypay-bg-panel .tlypay-bg-advanced__note { margin: 0 24px 12px; color: #6b7280; font-size: 13px; }
+.tlypay-bg-advanced > form { margin: 0 24px 20px; }
+.tlypay-bg-choice--sites { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tlypay-bg-advanced__disconnect { margin: 0 24px 20px; padding-top: 16px; border-top: 1px solid #fecaca; }
+.tlypay-bg-advanced__disconnect .tlypay-bg-panel__title { color: #b91c1c; }
+.dark .tlypay-bg-advanced__disconnect { border-top-color: #7f1d1d; }
+@media (max-width: 640px) { .tlypay-bg-choice--sites { grid-template-columns: 1fr; } }
+.tlypay-bg-panel__title { margin: 0 0 8px; font-size: 16px; font-weight: 700; }
+.tlypay-bg-panel__subtitle { margin: 16px 0 8px; font-size: 14px; font-weight: 700; }
+.tlypay-bg-panel p { margin: 0 0 10px; }
+.tlypay-bg-panel ol { margin: 0 0 10px 20px; list-style: decimal; }
+
+.tlypay-bg-choice { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 0 0 12px; border: 0; padding: 0; }
+.tlypay-bg-choice__option { position: relative; cursor: pointer; }
+.tlypay-bg-choice__input { position: absolute; opacity: 0; }
+.tlypay-bg-choice__card { display: block; height: 100%; padding: 14px 40px 14px 16px; border: 1px solid #d1d5db; border-radius: 10px; }
+.tlypay-bg-choice__title { display: block; font-weight: 700; }
+.tlypay-bg-choice__text { display: block; margin-top: 4px; color: #6b7280; font-size: 13px; }
+.tlypay-bg-choice__check { position: absolute; top: 14px; right: 14px; width: 18px; height: 18px; border: 2px solid #d1d5db; border-radius: 50%; }
+.tlypay-bg-choice__input:checked + .tlypay-bg-choice__card { border-color: #5989fe; box-shadow: 0 0 0 1px #5989fe; background: #f5f8ff; }
+.tlypay-bg-choice__input:checked + .tlypay-bg-choice__card .tlypay-bg-choice__check { border-color: #5989fe; background: radial-gradient(#5989fe 45%, transparent 50%); }
+.tlypay-bg-choice__input:focus-visible + .tlypay-bg-choice__card { outline: 2px solid #5989fe; outline-offset: 2px; }
+
+.tlypay-bg-filters { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 12px; }
+.tlypay-bg-filters a[aria-current="page"] { font-weight: 700; color: #1d4ed8; }
+.tlypay-bg-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; }
+.dark .tlypay-bg-table { background: #111827; border-color: #1f2937; }
+.tlypay-bg-table th, .tlypay-bg-table td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; vertical-align: middle; }
+.tlypay-bg-table th { font-size: 13px; color: #6b7280; font-weight: 600; }
+.tlypay-bg-table code, .tlypay-bg-facts code { font-size: 12px; }
+.tlypay-bg-ref { display: block; font-size: 12px; color: #6b7280; }
+.tlypay-bg-pager { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.tlypay-bg-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 12px; }
+.tlypay-bg-facts dt { color: #6b7280; }
+.tlypay-bg-facts dd { margin: 0; }
+.tlypay-bg-meta { margin-left: 8px; color: #6b7280; font-size: 12px; }
+.tlypay-bg-timeline { margin: 0; padding: 0; list-style: none; }
+.tlypay-bg-timeline li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #f3f4f6; }
+.tlypay-bg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Checkout appearance: preview stage, coin tiles, one note, text settings, actions. */
+.tlypay-bg-appearance { container-type: inline-size; }
+.tlypay-bg-appearance [hidden] { display: none !important; }
+.tlypay-bg-appearance .tlypay-bg-panel__title { margin-bottom: 4px; }
+.tlypay-bg-appearance .tlypay-bg-appearance__desc { margin: 0 0 18px; color: #6b7280; }
+.tlypay-bg-appearance__body { display: grid; gap: 20px; }
+
+/* Preview stage: the shop checkout card in a frame, or the fallback. */
+.tlypay-bg-appearance__stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 34px 20px 20px;
+    border-radius: 10px;
+    background-color: #f6f7f8;
+    background-image: radial-gradient(#e3e5e8 1px, transparent 1px);
+    background-size: 14px 14px;
+}
+.tlypay-bg-appearance__stage-label,
+.tlypay-bg-appearance__stage-hint { position: absolute; top: 10px; font-size: 11px; color: #6b7280; }
+.tlypay-bg-appearance__stage-label { left: 14px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+.tlypay-bg-appearance__stage-hint { right: 14px; }
+.tlypay-bg-appearance__stage-inner { width: 100%; max-width: 640px; margin: 0 auto; }
+.tlypay-bg-preview__frame { display: block; box-sizing: border-box; width: 100%; height: 150px; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; }
+.tlypay-bg-preview__fallback { display: grid; gap: 8px; padding: 14px 16px; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; color: #1f2937; }
+.tlypay-bg-preview__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.tlypay-bg-preview__title { font-weight: 600; }
+.tlypay-bg-preview__icons { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.tlypay-bg-preview__icons img { width: 24px; height: 24px; border-radius: 50%; }
+.tlypay-bg-preview__names { color: #4b5563; }
+
+/* Coin tiles in two groups: accepted by the TLY Pay store, and not enabled there yet. */
+.tlypay-bg-appearance__picker { display: flex; flex-wrap: wrap; gap: 18px 36px; margin: 0; padding: 0; border: 0; }
+.tlypay-bg-appearance .tlypay-bg-appearance__group-title { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 12px; font-weight: 600; color: #4b5563; }
+.tlypay-bg-appearance__dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #1a7f37; }
+.tlypay-bg-appearance__dot--other { background: none; box-shadow: inset 0 0 0 1.5px #c3c4c7; }
+.tlypay-bg-appearance__coins { display: flex; flex-wrap: wrap; gap: 8px; }
+.tlypay-bg-coin { position: relative; display: block; margin: 0; cursor: pointer; user-select: none; }
+.tlypay-bg-coin__input,
+.tlypay-bg-appearance__switch-input { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+.tlypay-bg-coin__tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-sizing: border-box;
+    width: 72px;
+    height: 68px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background: #fff;
+    transition: border-color 0.12s, background 0.12s, box-shadow 0.12s, transform 0.08s;
+}
+.tlypay-bg-coin__icon { display: block; width: 26px; height: 26px; }
+.tlypay-bg-coin__name { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; line-height: 1; color: #4b5563; }
+.tlypay-bg-coin__check {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #4a78eb;
+    box-shadow: 0 0 0 2px #fff;
+    transform: scale(0);
+    transition: transform 0.12s ease-out;
+}
+.tlypay-bg-coin__check svg { width: 10px; height: 10px; }
+.tlypay-bg-coin:hover .tlypay-bg-coin__tile { border-color: #8c8f94; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06); }
+.tlypay-bg-coin:active .tlypay-bg-coin__tile { transform: scale(0.97); }
+.tlypay-bg-coin__input:checked + .tlypay-bg-coin__tile { border-color: #5989fe; background: #f5f8ff; box-shadow: inset 0 0 0 1px #5989fe; }
+.tlypay-bg-coin__input:checked + .tlypay-bg-coin__tile .tlypay-bg-coin__name { color: #1f2937; }
+.tlypay-bg-coin__input:checked + .tlypay-bg-coin__tile .tlypay-bg-coin__check { transform: none; }
+.tlypay-bg-coin__input:focus-visible + .tlypay-bg-coin__tile { outline: 2px solid #4a78eb; outline-offset: 2px; }
+.tlypay-bg-coin__input:disabled + .tlypay-bg-coin__tile { cursor: default; opacity: 0.7; }
+
+/* One contextual note, only when it matters. */
+.tlypay-bg-appearance .tlypay-bg-appearance__note { display: flex; align-items: flex-start; gap: 8px; margin: 16px 0 0; padding: 9px 12px; border-radius: 8px; }
+.tlypay-bg-appearance__note svg { flex: none; width: 15px; height: 15px; margin-top: 2px; }
+.tlypay-bg-appearance .tlypay-bg-appearance__note--warn { color: #9a5b00; background: #fff4e0; }
+.tlypay-bg-appearance__enable { font-weight: 600; white-space: nowrap; color: inherit; text-decoration: underline; }
+.tlypay-bg-appearance__enable::after { content: " \2197"; }
+.tlypay-bg-appearance .tlypay-bg-appearance__note--quiet { color: #6b7280; background: #f6f7f8; }
+
+/* Text settings, collapsed by default; the summary shows the current values. */
+.tlypay-bg-appearance__text { margin-top: 16px; border: 1px solid #d1d5db; border-radius: 10px; }
+.tlypay-bg-appearance__text > summary { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; font-weight: 600; color: #4b5563; cursor: pointer; list-style: none; }
+.tlypay-bg-appearance__text > summary::-webkit-details-marker { display: none; }
+.tlypay-bg-appearance__text > summary:hover { background: #f6f7f8; }
+.tlypay-bg-appearance__text > summary:focus-visible { outline: 2px solid #4a78eb; outline-offset: 2px; }
+.tlypay-bg-appearance__chevron { flex: none; width: 14px; height: 14px; color: #6b7280; transition: transform 0.15s; }
+.tlypay-bg-appearance__text[open] .tlypay-bg-appearance__chevron { transform: rotate(90deg); }
+.tlypay-bg-appearance__text-label { flex: none; }
+.tlypay-bg-appearance__values { min-width: 0; margin-left: auto; overflow: hidden; font-weight: 400; color: #6b7280; text-overflow: ellipsis; white-space: nowrap; }
+.tlypay-bg-appearance__values-names::before { content: "\00b7"; margin: 0 0.4em; }
+.tlypay-bg-appearance__text[open] .tlypay-bg-appearance__values { display: none; }
+.tlypay-bg-appearance__text-body { display: grid; gap: 16px; padding: 6px 14px 16px 34px; }
+.tlypay-bg-appearance__field-label { display: block; margin: 0 0 4px; font-size: 12px; font-weight: 600; color: #4b5563; }
+.tlypay-bg-appearance__field-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+/* The title is Bagisto's own setting: shown as it is, with the link to where it is edited. */
+.tlypay-bg-appearance__title-value { box-sizing: border-box; display: inline-flex; align-items: center; min-width: 200px; max-width: 100%; min-height: 34px; padding: 4px 10px; border: 1px solid #e5e7eb; border-radius: 6px; background: #f9fafb; color: #1f2937; overflow-wrap: anywhere; }
+.tlypay-bg-appearance__title-link { font-size: 12px; font-weight: 600; color: #4a78eb; }
+.tlypay-bg-appearance__title-link::after { content: " \2192"; }
+.tlypay-bg-appearance__field small,
+.tlypay-bg-appearance__switch small { display: block; font-size: 12px; color: #6b7280; }
+.tlypay-bg-appearance__field small { margin-top: 6px; }
+.tlypay-bg-appearance__switch { position: relative; display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.tlypay-bg-appearance__switch-track { position: relative; flex: none; width: 34px; height: 20px; margin-top: 1px; border-radius: 99px; background: #c3c4c7; transition: background 0.12s; }
+.tlypay-bg-appearance__switch-track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); transition: transform 0.12s; }
+.tlypay-bg-appearance__switch-input:checked + .tlypay-bg-appearance__switch-track { background: #4a78eb; }
+.tlypay-bg-appearance__switch-input:checked + .tlypay-bg-appearance__switch-track::after { transform: translateX(14px); }
+.tlypay-bg-appearance__switch-input:focus-visible + .tlypay-bg-appearance__switch-track { outline: 2px solid #4a78eb; outline-offset: 2px; }
+.tlypay-bg-appearance__switch-input:disabled + .tlypay-bg-appearance__switch-track { opacity: 0.6; }
+
+/* Actions: Save and its state on the left, the quiet Sync on the right. */
+.tlypay-bg-appearance__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 18px; }
+.tlypay-bg-appearance__save { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.tlypay-bg-appearance__save .primary-button:disabled { opacity: 0.45; cursor: default; }
+.tlypay-bg-appearance__status { display: inline-flex; align-items: center; gap: 6px; color: #6b7280; }
+.tlypay-bg-appearance__status:empty { display: none; }
+.tlypay-bg-appearance__status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #dba617; }
+.tlypay-bg-appearance__sync { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin: 0 0 0 auto; padding: 0 12px; border: 1px solid transparent; border-radius: 6px; background: none; font: inherit; font-weight: 500; color: #4a78eb; cursor: pointer; }
+.tlypay-bg-appearance__sync:hover:not(:disabled) { background: #e9effe; }
+.tlypay-bg-appearance__sync:focus-visible { outline: 2px solid #4a78eb; outline-offset: 2px; }
+.tlypay-bg-appearance__sync:disabled { opacity: 0.6; cursor: default; }
+.tlypay-bg-appearance__sync svg { width: 14px; height: 14px; }
+.tlypay-bg-appearance__sync.is-busy svg { animation: tlypay-bg-spin 0.7s linear infinite; }
+@keyframes tlypay-bg-spin { to { transform: rotate(360deg); } }
+
+/* Not connected, or no accepted coin yet. */
+.tlypay-bg-appearance__empty { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 10px; color: #6b7280; background: #f6f7f8; }
+.tlypay-bg-appearance__empty-icons { display: inline-flex; flex: none; }
+.tlypay-bg-appearance__empty-icons img { width: 24px; height: 24px; margin-left: -6px; border-radius: 50%; box-shadow: 0 0 0 2px #f6f7f8; filter: grayscale(1); opacity: 0.6; }
+.tlypay-bg-appearance__empty-icons img:first-child { margin-left: 0; }
+
+/* Narrow panel (phone, or a narrow column): tiles wrap and Sync drops below Save. */
+@container (max-width: 700px) {
+    .tlypay-bg-appearance__actions { flex-direction: column; align-items: flex-start; }
+    .tlypay-bg-appearance__sync { margin-left: 0; }
+}
+
+/* Bagisto dark mode: the admin surfaces turn dark; the preview keeps the light shop page. */
+.dark .tlypay-bg-appearance .tlypay-bg-appearance__desc,
+.dark .tlypay-bg-appearance__stage-label,
+.dark .tlypay-bg-appearance__stage-hint,
+.dark .tlypay-bg-appearance .tlypay-bg-appearance__group-title,
+.dark .tlypay-bg-appearance__text > summary,
+.dark .tlypay-bg-appearance__values,
+.dark .tlypay-bg-appearance__field-label,
+.dark .tlypay-bg-appearance__field small,
+.dark .tlypay-bg-appearance__switch small,
+.dark .tlypay-bg-appearance__status { color: #9ca3af; }
+.dark .tlypay-bg-appearance__stage { background-color: #1f2937; background-image: radial-gradient(#374151 1px, transparent 1px); }
+.dark .tlypay-bg-coin__tile { border-color: #374151; background: #1f2937; }
+.dark .tlypay-bg-coin__name,
+.dark .tlypay-bg-coin__input:checked + .tlypay-bg-coin__tile .tlypay-bg-coin__name { color: #e5e7eb; }
+.dark .tlypay-bg-coin__input:checked + .tlypay-bg-coin__tile { border-color: #5989fe; background: #1e2a4a; }
+.dark .tlypay-bg-coin__check { box-shadow: 0 0 0 2px #111827; }
+.dark .tlypay-bg-appearance__text,
+.dark .tlypay-bg-appearance__title-value { border-color: #374151; }
+.dark .tlypay-bg-appearance__title-value { background: #1f2937; color: #f3f4f6; }
+.dark .tlypay-bg-appearance__text > summary:hover,
+.dark .tlypay-bg-appearance__sync:hover:not(:disabled) { background: #1f2937; }
+.dark .tlypay-bg-appearance .tlypay-bg-appearance__note--quiet,
+.dark .tlypay-bg-appearance__empty { color: #9ca3af; background: #1f2937; }
+.dark .tlypay-bg-appearance__empty-icons img { box-shadow: 0 0 0 2px #1f2937; }
+.dark .tlypay-bg-appearance__title-link,
+.dark .tlypay-bg-appearance__sync { color: #8fb0ff; }
