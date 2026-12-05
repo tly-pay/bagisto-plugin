@@ -10,6 +10,7 @@
             <li><a href="{{ $filter['url'] }}"@if ($key === $page['list']['filter']) aria-current="page"@endif>{{ $filter['label'] }} ({{ $filter['count'] }})</a></li>
         @endforeach
     </ul>
+    <div class="tlypay-bg-orders-scroll">
     <table class="tlypay-bg-table" id="tlypay-bg-orders">
         <thead>
             <tr>
@@ -54,6 +55,7 @@
             @endforeach
         </tbody>
     </table>
+    </div>
     @if ($page['list']['pages'] > 1)
         <nav class="tlypay-bg-pager" aria-label="{{ __('tlypay_bg::app.admin.orders.pages') }}">
             @if ($page['list']['previous_url'] !== '')

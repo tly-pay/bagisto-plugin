@@ -50,7 +50,7 @@ Customers can pay with the coins your TLY Pay store wallet enables:
 **Connection and settings:** connect your TLY Pay account, then choose the checkout mode and the coin
 icons with a live preview.
 
-![TLY Pay settings in the Bagisto admin with the connected TLY Pay store and the checkout options](https://cdn.tlypay.com/assets/plugins/bagisto/admin-settings.png)
+![TLY Pay settings in the Bagisto admin with the connected TLY Pay store and the checkout options](https://cdn.tlypay.com/assets/plugins/bagisto/admin-settings-v2.png)
 
 **Orders:** every crypto order with its payment status, amount and payment ID.
 

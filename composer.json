@@ -45,7 +45,7 @@
         "TlyPay\\Bagisto\\Laravel\\TlyPayServiceProvider"
       ]
     },
-    "release_version": "1.0.1"
+    "release_version": "1.0.2"
   },
   "scripts": {
     "test": [

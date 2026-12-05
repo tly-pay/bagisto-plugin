@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- The Orders table no longer widens the admin page on narrow screens; long Payment IDs wrap.
+
 ## 1.0.1
 
 First release on Packagist. The package works exactly as 1.0.0.
