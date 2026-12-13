@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- The order button stops showing progress when the payment window opens, and customers can resume payment after closing it.
+
 ## 1.0.2
 
 - The Orders table no longer widens the admin page on narrow screens; long Payment IDs wrap.

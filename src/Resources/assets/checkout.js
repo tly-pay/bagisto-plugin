@@ -81,7 +81,7 @@
         }
 
         /** Opens one Payment and resolves with `{ paymentStatus }` on close; rejects when it cannot open in time. */
-        function open(paymentId) {
+        function openWidget(paymentId, onMounted) {
             var seq = ++openSeq;
             return new Promise(function (resolve, reject) {
                 var expired = false;
@@ -98,6 +98,7 @@
                         return;
                     }
                     closed = true;
+                    window.clearTimeout(timer);
                     resolve({ paymentStatus: outcome && typeof outcome.paymentStatus === 'string' ? outcome.paymentStatus : null });
                 }
                 load().then(function (api) {
@@ -110,6 +111,9 @@
                         return;
                     }
                     window.clearTimeout(timer);
+                    if (onMounted) {
+                        onMounted();
+                    }
                 }, function (error) {
                     window.clearTimeout(timer);
                     if (!expired) {
@@ -132,6 +136,8 @@
                 return false;
             }
         }
+
+        var placed = null;
 
         function removePanel() {
             var panel = document.getElementById('tlypay-bg-checkout-panel');
@@ -166,12 +172,12 @@
             document.body.appendChild(panel);
         }
 
-        function pay(payment) {
+        function present(payment, onMounted) {
             if (!payment.embedded) {
                 window.location.assign(payment.hosted_url);
                 return Promise.resolve();
             }
-            return open(payment.payment_id).then(function (outcome) {
+            return openWidget(payment.payment_id, onMounted).then(function (outcome) {
                 if (paid(outcome.paymentStatus)) {
                     window.location.assign(payment.return_url);
                     return;
@@ -186,7 +192,7 @@
          * Starts the Payment of the placed order; a failure continues as a page navigation of the start route.
          * `url` is the start route as Bagisto returned it: Bagisto 2.5 adds the `buy_now` query of a Buy Now cart.
          */
-        function start(axios, url) {
+        function begin(axios, url, onMounted) {
             var startUrl = typeof url === 'string' ? url : config.startUrl;
             return axios.post(startUrl, {}, { headers: { Accept: 'application/json' } }).then(function (response) {
                 var payment = response && response.data;
@@ -194,20 +200,57 @@
                     || typeof payment.return_url !== 'string') {
                     throw new Error('Invalid start response');
                 }
-                return pay(payment);
+                placed = payment;
+                return present(payment, onMounted);
             }).catch(function () {
                 window.location.assign(startUrl);
             });
         }
 
-        /** Holds Bagisto's Place Order answer when it redirects to the start route and opens the Widget instead. */
+        function open(paymentId) {
+            return openWidget(paymentId);
+        }
+
+        function pay(payment) {
+            return present(payment);
+        }
+
+        function start(axios, url) {
+            return begin(axios, url);
+        }
+
+        // Bagisto owns the Place Order button. Cancel its navigation once the Widget mounts,
+        // or when checkout leaves for the payment page. Its success handler can redirect to
+        // order confirmation even without a payment method redirect.
+        function interceptCheckout(axios, response, url) {
+            return new Promise(function (resolve, reject) {
+                begin(axios, url, resolve).then(resolve, reject);
+            }).then(function () {
+                var Cancellation = axios.CanceledError || Error;
+                var cancelled = new Cancellation('Payment handled by checkout', response.config);
+                cancelled.response = { data: {} };
+                throw cancelled;
+            });
+        }
+
         function intercept(axios) {
+            // The cart became an order: Place Order would submit an empty cart, so it reopens the same Payment.
+            axios.interceptors.request.use(function (request) {
+                if (placed && request && sameUrl(request.url, config.placeOrderUrl)) {
+                    removePanel();
+                    pay(placed);
+                    var Cancellation = axios.CanceledError || Error;
+                    var cancelled = new Cancellation('Payment handled by checkout', request);
+                    cancelled.response = { data: {} };
+                    throw cancelled;
+                }
+                return request;
+            });
             axios.interceptors.response.use(function (response) {
                 var data = response && response.data && response.data.data;
                 if (response && response.config && sameUrl(response.config.url, config.placeOrderUrl)
                     && data && data.redirect && typeof data.redirect_url === 'string' && sameUrl(data.redirect_url, config.startUrl)) {
-                    start(axios, data.redirect_url);
-                    return new Promise(function () {});
+                    return interceptCheckout(axios, response, data.redirect_url);
                 }
                 return response;
             });
